@@ -1,0 +1,260 @@
+:root {
+  --bg: #f5f9ff;
+  --card: rgba(255, 255, 255, 0.82);
+  --text: #12304a;
+  --muted: #4f6b86;
+  --accent: #2f80ed;
+  --accent-dark: #1555ad;
+  --line: rgba(25, 79, 146, 0.14);
+  --shadow: 0 20px 50px rgba(31, 72, 123, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(112, 185, 255, 0.28), transparent 30%),
+    linear-gradient(180deg, #eef6ff 0%, #f9fbff 45%, #edf5ff 100%);
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.9) 0 28px, transparent 29px),
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.9) 0 22px, transparent 23px),
+    radial-gradient(circle at 30% 16%, rgba(255, 255, 255, 0.9) 0 26px, transparent 27px),
+    radial-gradient(circle at 76% 14%, rgba(255, 255, 255, 0.85) 0 24px, transparent 25px),
+    radial-gradient(circle at 81% 16%, rgba(255, 255, 255, 0.85) 0 18px, transparent 19px),
+    radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.85) 0 22px, transparent 23px);
+  opacity: 0.85;
+}
+
+.hero,
+.section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.nav-link {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+h1,
+ h2,
+ h3 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  margin-bottom: 18px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-badges span,
+.reason-card,
+.intro,
+.checklist {
+  backdrop-filter: blur(10px);
+}
+
+.hero-badges span {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.hero-photo-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero-photo-card img {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+  object-fit: cover;
+  max-height: 620px;
+}
+
+.caption {
+  margin: 14px 4px 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+}
+
+.intro,
+.checklist {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0;
+}
+
+.intro p,
+.reason-card p,
+.checklist li,
+.footer p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.reason-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.reason-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.checklist ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.checklist li + li {
+  margin-top: 10px;
+}
+
+.footer {
+  text-align: center;
+  padding: 36px 24px 48px;
+}
+
+@media (max-width: 900px) {
+  .hero-content,
+  .reason-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 20px;
+  }
+
+  .topbar {
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero,
+  .section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .intro,
+  .checklist,
+  .reason-card,
+  .hero-photo-card {
+    border-radius: 22px;
+  }
+
+  .intro,
+  .checklist {
+    padding: 24px;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+}
